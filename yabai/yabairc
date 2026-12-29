@@ -1,0 +1,43 @@
+#!/usr/bin/env sh
+# yabai config, modelled on the sway setup in github.com/aluque1/dotfiles
+# Keybindings: ~/.config/skhd/skhdrc     Helper commands: ~/.config/yabai/wm.sh
+# Works with System Integrity Protection left ON (needs yabai 7.1.25 or newer).
+
+# 4 px between windows and at the screen edge
+yabai -m config                                 \
+    layout                       bsp            \
+    split_type                   auto           \
+    split_ratio                  0.50           \
+    auto_balance                 off            \
+    window_placement             second_child   \
+    window_gap                   4             \
+    top_padding                  4             \
+    bottom_padding               4             \
+    left_padding                 4             \
+    right_padding                4             \
+    window_zoom_persist          off            \
+    skip_window_focus_animation  on             \
+    mouse_follows_focus          on             \
+    focus_follows_mouse          off            \
+    mouse_modifier               fn             \
+    mouse_action1                move           \
+    mouse_action2                resize         \
+    mouse_drop_action            swap
+
+# mouse_follows_focus is carried over from aerospace.toml.
+# focus_follows_mouse: sway defaults to on; set it to "autofocus" to match.
+# mouse_modifier: hold fn and drag to move, fn + right-drag to resize.
+
+# Hide the macOS menu bar completely, even on hover (SketchyBar replaces it).
+# To get it back: yabai -m config menubar_opacity 1.0
+yabai -m config menubar_opacity 0.0
+
+# Apps that should float instead of tile
+yabai -m rule --add label="float-utilities" manage=off \
+    app="^(Calculator|Archive Utility|AlDente|boringNotch|Mullvad VPN|Raycast)$"
+
+# System Settings has a fixed width, so it can't fill a tile: float it, centered
+yabai -m rule --add label="float-system-settings" manage=off grid=6:6:2:1:2:4 \
+    app="^System Settings$"
+
+echo "yabai configuration loaded"

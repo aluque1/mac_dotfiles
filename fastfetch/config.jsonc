@@ -1,0 +1,32 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+
+  // Cicada instead of the Apple logo. Change "1" for another color.
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/cicada.txt",
+    "color": { "1": "green" },
+    "padding": { "top": 2, "left": 4, "right": 4 }
+  },
+
+  // Yellow labels
+  "display": {
+    "color": { "keys": "yellow" }
+  },
+
+  // One line per item, in this order. Delete a line to hide it.
+  "modules": [
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "wm",
+    "terminal",
+    "cpu",
+    "gpu",
+    "memory",
+    "disk"
+  ]
+}

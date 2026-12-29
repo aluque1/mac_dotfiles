@@ -1,0 +1,119 @@
+# skhd config, modelled on the sway keybindings in github.com/aluque1/dotfiles
+#
+# sway $mod (Super)   -> alt (Option). Cmd would take over copy, quit, save, etc.
+# workspace numbers   -> cmd, as in aerospace.toml. alt+1/2/3 types | @ # on a
+#                        Spanish layout and switches tabs in kitty.
+#
+# skhd reloads this file by itself when it is saved.
+
+# --- apps ---
+alt - return            : /Applications/kitty.app/Contents/MacOS/kitty --single-instance -d ~
+alt - w                 : open -a "Zen"
+alt - d                 : open -a "Raycast"
+alt - s                 : open -a "sioyek"
+alt - c                 : open -a "Zed"
+alt - q                 : yabai -m window --close
+
+# --- focus ---
+alt - h                 : sh ~/.config/yabai/wm.sh focus west
+alt - j                 : sh ~/.config/yabai/wm.sh focus south
+alt - k                 : sh ~/.config/yabai/wm.sh focus north
+alt - l                 : sh ~/.config/yabai/wm.sh focus east
+alt - left              : sh ~/.config/yabai/wm.sh focus west
+alt - down              : sh ~/.config/yabai/wm.sh focus south
+alt - up                : sh ~/.config/yabai/wm.sh focus north
+alt - right             : sh ~/.config/yabai/wm.sh focus east
+
+# --- move window ---
+alt + shift - h         : sh ~/.config/yabai/wm.sh move west
+alt + shift - j         : sh ~/.config/yabai/wm.sh move south
+alt + shift - k         : sh ~/.config/yabai/wm.sh move north
+alt + shift - l         : sh ~/.config/yabai/wm.sh move east
+alt + shift - left      : sh ~/.config/yabai/wm.sh move west
+alt + shift - down      : sh ~/.config/yabai/wm.sh move south
+alt + shift - up        : sh ~/.config/yabai/wm.sh move north
+alt + shift - right     : sh ~/.config/yabai/wm.sh move east
+
+# --- workspaces: switch (press the current one again to go back) ---
+cmd - 1                 : sh ~/.config/yabai/wm.sh workspace 1
+cmd - 2                 : sh ~/.config/yabai/wm.sh workspace 2
+cmd - 3                 : sh ~/.config/yabai/wm.sh workspace 3
+cmd - 4                 : sh ~/.config/yabai/wm.sh workspace 4
+cmd - 5                 : sh ~/.config/yabai/wm.sh workspace 5
+cmd - 6                 : sh ~/.config/yabai/wm.sh workspace 6
+cmd - 7                 : sh ~/.config/yabai/wm.sh workspace 7
+cmd - 8                 : sh ~/.config/yabai/wm.sh workspace 8
+alt + ctrl - left       : yabai -m space --focus prev || yabai -m space --focus last
+alt + ctrl - right      : yabai -m space --focus next || yabai -m space --focus first
+alt - tab               : yabai -m space --focus recent
+
+# --- workspaces: send window, stay here ---
+alt + ctrl - 1          : yabai -m window --space 1
+alt + ctrl - 2          : yabai -m window --space 2
+alt + ctrl - 3          : yabai -m window --space 3
+alt + ctrl - 4          : yabai -m window --space 4
+alt + ctrl - 5          : yabai -m window --space 5
+alt + ctrl - 6          : yabai -m window --space 6
+alt + ctrl - 7          : yabai -m window --space 7
+alt + ctrl - 8          : yabai -m window --space 8
+
+# --- workspaces: send window and follow it ---
+alt + shift - 1         : sh ~/.config/yabai/wm.sh send 1
+alt + shift - 2         : sh ~/.config/yabai/wm.sh send 2
+alt + shift - 3         : sh ~/.config/yabai/wm.sh send 3
+alt + shift - 4         : sh ~/.config/yabai/wm.sh send 4
+alt + shift - 5         : sh ~/.config/yabai/wm.sh send 5
+alt + shift - 6         : sh ~/.config/yabai/wm.sh send 6
+alt + shift - 7         : sh ~/.config/yabai/wm.sh send 7
+alt + shift - 8         : sh ~/.config/yabai/wm.sh send 8
+alt + shift - b         : sh ~/.config/yabai/wm.sh send recent
+alt - p                 : sh ~/.config/yabai/wm.sh next-display
+
+# --- layout ---
+# yabai has one stacked layout, so sway's stacking and tabbed both map to it
+alt + shift - s         : yabai -m space --layout stack
+alt + shift - t         : yabai -m space --layout stack
+alt + shift - v         : sh ~/.config/yabai/wm.sh split
+alt - f                 : yabai -m window --toggle zoom-fullscreen
+# nearest thing to sway's "focus parent": grow the window over its parent split
+alt - a                 : yabai -m window --toggle zoom-parent
+alt + shift - space     : yabai -m window --toggle float --grid 6:6:1:1:4:4
+# sway uses $mod+space here; alt+space is left free for Raycast
+alt + ctrl - space      : sh ~/.config/yabai/wm.sh mode-toggle
+
+# --- scratchpad: the minus key (0x1B = US keyboard, 0x2C = Spanish keyboard) ---
+alt + shift - 0x1B      : sh ~/.config/yabai/wm.sh scratch-send
+alt - 0x1B              : sh ~/.config/yabai/wm.sh scratch-show
+alt + shift - 0x2C      : sh ~/.config/yabai/wm.sh scratch-send
+alt - 0x2C              : sh ~/.config/yabai/wm.sh scratch-show
+
+# --- reload / log out ---
+alt + shift - c         : yabai --restart-service; skhd --reload
+alt + shift - e         : osascript -e 'tell application "System Events" to log out'
+
+# --- resize mode: alt+r, then hjkl or arrows; return or escape to leave ---
+:: resize @
+alt - r ; resize
+resize < h              : sh ~/.config/yabai/wm.sh resize width -50
+resize < j              : sh ~/.config/yabai/wm.sh resize height 50
+resize < k              : sh ~/.config/yabai/wm.sh resize height -50
+resize < l              : sh ~/.config/yabai/wm.sh resize width 50
+resize < left           : sh ~/.config/yabai/wm.sh resize width -100
+resize < down           : sh ~/.config/yabai/wm.sh resize height 100
+resize < up             : sh ~/.config/yabai/wm.sh resize height -100
+resize < right          : sh ~/.config/yabai/wm.sh resize width 100
+resize < b              : yabai -m space --balance
+resize < return ; default
+resize < escape ; default
+resize < alt - r ; default
+
+# --- system mode: alt+0, then (l)ock (e)xit (s)uspend (r)eboot (S)hutdown ---
+:: system @
+alt - 0 ; system
+system < l              : skhd -k "escape"; osascript -e 'tell application "System Events" to keystroke "q" using {control down, command down}'
+system < e              : skhd -k "escape"; osascript -e 'tell application "System Events" to log out'
+system < s              : skhd -k "escape"; pmset sleepnow
+system < r              : skhd -k "escape"; osascript -e 'tell application "System Events" to restart'
+system < shift - s      : skhd -k "escape"; osascript -e 'tell application "System Events" to shut down'
+system < return ; default
+system < escape ; default
