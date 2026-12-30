@@ -31,6 +31,8 @@ yabai -m config                                 \
 # Hide the macOS menu bar completely, even on hover (SketchyBar replaces it).
 # To get it back: yabai -m config menubar_opacity 1.0
 yabai -m config menubar_opacity 0.0
+# Reserve space for the bar on every display
+yabai -m config external_bar all:32:0
 
 # Apps that should float instead of tile
 yabai -m rule --add label="float-utilities" manage=off \
